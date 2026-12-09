@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-012515-1DB6-AbiadGhasemiNezhadCompatibleFortCollections",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(G_i)_{i\\in I}$ be a family of finite simple graphs, write $n_i=|V(G_i)|$, and let $cs(G_i)$ count the nonempty compatible collections of forts in $G_i$. Is it true for every such family that $\\exists C,d\\in\\mathbb{N}\\ \\forall i\\in I,\\ cs(G_i)\\le C(n_i+1)^d$ if and only if $\\exists N\\in\\mathbb{N}\\ \\forall i\\in I,\\ n_i\\le N$?",
+          "title": "Abiad and Ghasemi Nezhad’s Question 1 on Polynomial Growth of Compatible Fort Collections",
+          "value": "Determines whether the compatibility condition on forts can make the count grow only polynomially along a graph family of unbounded order. The count appears in the zero-forcing approach to maximum nullity."
+        },
+        "zh": {
+          "statement": "设 $(G_i)_{i\\in I}$ 是一族有限简单图，记 $n_i=|V(G_i)|$，用 $cs(G_i)$ 表示 $G_i$ 中非空兼容堡集合的个数。对每个这样的图族，$\\exists C,d\\in\\mathbb{N}\\ \\forall i\\in I,\\ cs(G_i)\\le C(n_i+1)^d$ 是否等价于 $\\exists N\\in\\mathbb{N}\\ \\forall i\\in I,\\ n_i\\le N$？",
+          "title": "Abiad 与 Ghasemi Nezhad 的兼容堡集合计数多项式增长问题（问题 1）",
+          "value": "判定堡的兼容条件是否能让图阶无界的图族只有多项式数量的兼容堡集合。这类集合出现在用零迫研究最大零度的问题中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aida Abiad",
+          "Sina Ghasemi Nezhad"
+        ],
+        "locator": "§3, Question 1, printed p. 8 (arXiv v1)",
+        "path": "README.md",
+        "prior_credit": "Abiad and Ghasemi Nezhad pose the arbitrary-fort question and give exponential lower bounds on the compatible-collection count in the three classes of Corollary 3.11. Hicks et al. posed the earlier question about inclusion-minimal forts. The pinned TrureTuring dossier and its associated Lean theorem give the full graph-family classification.",
+        "revision": "03e9423cf4b17860f6295ca17374eb6ba1d16e68",
+        "sha256": "482d9796d3ed4b67ba1570213046a87971af19ffbeb3ecf491445bf97e6ec0a5"
+      },
+      "state": "preparing",
+      "target_digest": "97362a74e1866e946c82840f2c8ddcd1da643c2fda36ae6de96f7f200c6ce9b1"
+    }
+  }
 }
