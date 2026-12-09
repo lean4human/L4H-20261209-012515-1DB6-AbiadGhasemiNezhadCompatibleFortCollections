@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index type can be empty. Individual vertex types can be empty, and graphs can have any number of connected components.",
+      "clause": "finite-graph-family",
+      "conclusion": "The classification applies to the entire given family and allows different vertex sets and orders at different indices.",
+      "definitions": "Each G i is a SimpleGraph on the independently specified finite type V i. Its order is Fintype.card (V i).",
+      "dependencies": "The original §3 Question 1 and the immediately following paragraph establish the family interpretation. Mathlib supplies SimpleGraph and Fintype.",
+      "hypotheses": "The graphs are finite, undirected and loopless. The question in §3 has no connectedness, degree or minimum order hypothesis.",
+      "nonvacuity": "Taking natural indices and vertex type Fin i represents one graph at every order. A constant graph family represents bounded order.",
+      "quantifiers": "The target is universal in the index type, all vertex types and the indexed graphs before choosing any common bounds.",
+      "scope_and_credit": "Aida Abiad and Sina Ghasemi Nezhad pose the arbitrary-fort question in arXiv:2609.11754v1 (10 September 2026).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is excluded at every order. The whole vertex set is a fort when the graph has at least one vertex.",
+      "clause": "fort",
+      "conclusion": "The predicate selects exactly the forts in the introduction. Filtering Finset.univ at type Finset V enumerates all of them.",
+      "definitions": "The filter of the finite vertex universe by G.Adj x is the open neighborhood. Its intersection with F gives exactly the neighbors in F.",
+      "dependencies": "The fort definition is on p. 1 of the fixed PDF. The Lean definitions use adjacency, finite intersections and their natural cardinality.",
+      "hypotheses": "The finite set F is nonempty. Outside vertices may have zero neighbors in F or at least two.",
+      "nonvacuity": "In the three-vertex path the pair of endpoints is a proper fort, since the only outside vertex has two neighbors in the pair.",
+      "quantifiers": "For every vertex x outside F, the cardinality condition holds. There is no such test at a vertex inside F.",
+      "scope_and_credit": "This predicate uses the paper's arbitrary forts, including every inclusion-minimal fort and every larger fort.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton fort collection satisfies the distinctness condition vacuously. The empty collection fails the nonempty condition.",
+      "clause": "compatible-collections",
+      "conclusion": "The cardinality of the filtered powerset is exactly cs(G), the number of nonempty compatible subcollections of Fort(G).",
+      "definitions": "Finset membership represents collection membership, and (A ∪ B).erase x removes the common vertex before testing inclusion.",
+      "dependencies": "Page 2 Notation defines compatibility and cs(G). Lemma 3.1 on p. 8 directly uses the singleton collection injection.",
+      "hypotheses": "The collection is nonempty. The powerset of forts restricts every collection member to a fort before applying the compatibility filter.",
+      "nonvacuity": "In the three-vertex path the endpoint pair and the full vertex set are each compatible as singletons. The pair of both forts fails elimination at either endpoint.",
+      "quantifiers": "For all distinct A and B in the same collection and each x in their intersection there must be a witness F in that collection.",
+      "scope_and_credit": "Hicks et al. Question 1 concerns csm(G), whose collection members are inclusion-minimal. The arbitrary-fort definition is the subject of the Abiad and Ghasemi Nezhad question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift by one preserves polynomial growth and handles order zero. Degree zero allows any constant upper bound.",
+      "clause": "uniform-polynomial-bound",
+      "conclusion": "This existential condition represents exactly domination by a single polynomial in the order, as asked in §3 Question 1.",
+      "definitions": "The expression C(n+1)^d is a polynomial in n. A real polynomial of degree at most d on natural n is bounded above by this expression when C is at least the sum of the absolute coefficients.",
+      "dependencies": "The quantitative interpretation follows §3 Question 1 and its graph-family discussion. The target uses natural exponentiation and order.",
+      "hypotheses": "Orders are nonnegative and include zero. The growth condition uses one polynomial on the set of all orders occurring in the family.",
+      "nonvacuity": "The full vertex set in any nonempty graph produces a singleton collection. A polynomial bound is a genuine restriction on a family with unbounded orders.",
+      "quantifiers": "The natural C and d are chosen for the family and must satisfy the same inequality for every index i.",
+      "scope_and_credit": "The paper establishes exponential lower bounds on stated classes through Corollary 3.11. The fixed target encodes the full classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty families satisfy both sides vacuously. A family consisting of empty graphs has N = 0 and each compatible count is zero.",
+      "clause": "bounded-order-classification",
+      "conclusion": "Families of bounded order are exactly the families whose compatible-collection counts admit a uniform polynomial majorant.",
+      "definitions": "The order is the cardinality of the entire vertex type, which includes the vertices of every connected component.",
+      "dependencies": "The fixed TrureTuring result proves necessity via 2^n ≤ (1+f(G))^7 and f(G) ≤ cs(G). Counting subcollections gives sufficiency. The paper supplies §3 Question 1 and Corollary 3.11.",
+      "hypotheses": "The equivalence has the paper's general finite graph domain and permits arbitrary degree patterns and disconnected graphs.",
+      "nonvacuity": "Families indexed by all natural orders make bounded order false. A family of graphs on at most N vertices has a constant cap from counting all subcollections.",
+      "quantifiers": "A single N bounds all graph orders. The preceding ↔ makes this both necessary and sufficient for the common polynomial bound.",
+      "scope_and_credit": "The paper authors formulate the question and prove restricted lower bounds. The general graph-family characterization is the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ba1f52e80383bf03f8cf833a6768f3add6897bbf15aec7333a40991e106eadc",
+  "repository": "lean4human/L4H-20261209-012515-1DB6-AbiadGhasemiNezhadCompatibleFortCollections",
+  "reviewer_operation": "site-review-F2btGN1M_XgUFSqWGOeR6kDn0eMLYY-7zcHvF6EhhEw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv v1 PDF p. 1 gives the two authors and the date, pp. 1–2 give the fort and compatible collection definitions, and §3 p. 8 states Question 1 and asks about graph families. The HTML anchor Thmquestion1 has the same wording. The frozen manuscript and both registered languages preserve arbitrary finite graph families, nonempty forts, distinct pairs and the common-vertex elimination witness in the same nonempty collection. The two existential sides respectively express uniform polynomial growth and uniform bounded order, which is the classification claimed in answer to the paper's question. There is no restriction to the three classes already treated by Corollary 3.11. The sentence about unbounded maximum degree and sublinear minimum degree refers to a remaining regime of the same question. The earlier Hicks Question 1 counts compatible collections of minimal forts and has a distinct scope. The fixed TrureTuring graph-family theorem gives the complete answer for arbitrary forts.",
+  "source_digest": "482d9796d3ed4b67ba1570213046a87971af19ffbeb3ecf491445bf97e6ec0a5",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(G_i)_{i\\in I}$ be a family of finite simple graphs",
+      "id": "finite-graph-family",
+      "lean_fragment": "∀ (ι : Type u) (V : ι → Type v) [∀ i, Fintype (V i)] (G : ∀ i, SimpleGraph (V i)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fort is any nonempty set $F\\subseteq V(G)$ such that $|N_G(v)\\cap F|\\ne 1$ for each $v\\notin F$",
+      "id": "fort",
+      "lean_fragment": "exact F.Nonempty ∧ ∀ x ∉ F, ((Finset.univ.filter (G.Adj x)) ∩ F).card ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A collection $\\mathcal C$ is compatible if it is a nonempty set of forts",
+      "id": "compatible-collections",
+      "lean_fragment": "exact C.Nonempty ∧\n    ∀ A ∈ C, ∀ B ∈ C, A ≠ B → ∀ x ∈ A ∩ B, ∃ F ∈ C, F ⊆ (A ∪ B).erase x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\exists C,d\\in\\mathbb{N}\\ \\forall i\\in I,\\ cs(G_i)\\le C(n_i+1)^d$",
+      "id": "uniform-polynomial-bound",
+      "lean_fragment": "(∃ C d : ℕ, ∀ i, FortCollections.compatibleCount (G i) ≤ C * (Fintype.card (V i) + 1) ^ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\exists N\\in\\mathbb{N}\\ \\forall i\\in I,\\ n_i\\le N$",
+      "id": "bounded-order-classification",
+      "lean_fragment": "∃ N : ℕ, ∀ i, Fintype.card (V i) ≤ N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-03e9423cf4b17860f6295ca17374eb6ba1d16e68",
+  "reading": {
+    "en": {
+      "contribution": "The target records the exact graph-family characterization, with one polynomial for the whole family and bounded vertex order as the proposed necessary and sufficient condition.",
+      "credit": "Aida Abiad and Sina Ghasemi Nezhad posed the arbitrary-fort question and proved lower bounds for classes of graphs in Corollary 3.11. Hicks et al. posed the earlier inclusion-minimal fort question. The fixed TrureTuring theorem establishes the general classification.",
+      "motivation": "Compatible collections of forts arise in applying zero forcing to bound maximum nullity. The question asks when their number can be controlled polynomially in the graph order.",
+      "statement": "Let $(G_i)_{i\\in I}$ be a family of finite simple graphs, write $n_i=|V(G_i)|$, and let $cs(G_i)$ count the nonempty compatible collections of forts in $G_i$. Is it true for every such family that $\\exists C,d\\in\\mathbb{N}\\ \\forall i\\in I,\\ cs(G_i)\\le C(n_i+1)^d$ if and only if $\\exists N\\in\\mathbb{N}\\ \\forall i\\in I,\\ n_i\\le N$?",
+      "title": "Abiad and Ghasemi Nezhad’s Question 1 on Polynomial Growth of Compatible Fort Collections"
+    },
+    "zh": {
+      "contribution": "目标把完整刻画表述为一个充要条件。整族图的兼容堡集合数有统一多项式上界，当且仅当图的阶数有统一上界。",
+      "credit": "Aida Abiad 与 Sina Ghasemi Nezhad 提出任意堡版本的问题，并在推论 3.11 证明若干图类的下界。Hicks 等人提出较早的极小堡版本。固定版本的 TrureTuring 声明证明一般图族的完整刻画。",
+      "motivation": "兼容堡集合可用于通过零迫给出最大零度的界。原题问何时能用图的阶数的同一个多项式控制整族图的兼容堡集合个数。",
+      "statement": "设 $(G_i)_{i\\in I}$ 是一族有限简单图，记 $n_i=|V(G_i)|$，用 $cs(G_i)$ 表示 $G_i$ 中非空兼容堡集合的个数。对每个这样的图族，$\\exists C,d\\in\\mathbb{N}\\ \\forall i\\in I,\\ cs(G_i)\\le C(n_i+1)^d$ 是否等价于 $\\exists N\\in\\mathbb{N}\\ \\forall i\\in I,\\ n_i\\le N$？",
+      "title": "Abiad 与 Ghasemi Nezhad 的兼容堡集合计数多项式增长问题（问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-012515-1DB6-AbiadGhasemiNezhadCompatibleFortCollections",
+  "review_scope": {
+    "boundary_cases": "The empty graph has zero compatible collections. The empty family allows both existential bounds, and the component decomposition gives the unrestricted finite graph scope.",
+    "correspondence": {
+      "conclusion": "The registered proposition gives bounded order as the precise criterion for a uniform polynomial upper bound on the compatible-collection count.",
+      "correspondence": "Finite sets represent the vertex subsets and their collections without repetition. The graph application of the powerset filter enforces the paper's Fort(G) domain, and the elimination filter gives its compatibility condition. A real polynomial is dominated on natural orders by C(n+1)^d, which is itself a real polynomial.",
+      "definitions": "The introduction defines a fort by the nonempty subset and outside-neighbor condition. Page 2 defines the nonempty compatible subcollections of the arbitrary forts by elimination of a shared vertex and denotes their count by cs(G).",
+      "hypotheses": "The frozen clause quantifies over families of finite simple graphs and imposes a common bound across all indices. The question admits arbitrary finite orders and degree patterns.",
+      "reviewer": "site-review-F2btGN1M_XgUFSqWGOeR6kDn0eMLYY-7zcHvF6EhhEw",
+      "scope": "This is the arbitrary-fort Question 1 including the high-maximum-degree and sublinear-minimum-degree regime mentioned after the question. Hicks et al. ask a separate question for inclusion-minimal forts.",
+      "source_statement": "Fort Abundance in Zero Forcing, arXiv:2609.11754v1, §3 Question 1, printed p. 8, asks which graphs have polynomially many compatible sets of forts. The next paragraph expressly discusses graph families."
+    },
+    "dependencies": "The fixed paper supplies the definitions and the question. Frozen Lean uses SimpleGraph.Basic and Fintype.Powerset. TrureTuring's fixed compatible-collection theorem supplies both directions of the complete answer.",
+    "domains": "Arbitrary index type and a finite vertex type at each index. SimpleGraph supplies symmetric loopless adjacency. The constants, orders and counts are natural numbers.",
+    "nonvacuity": "The family can have arbitrarily large finite orders, for example the edgeless graph on Fin n for each natural n. Its count already dominates the number of nonempty subsets by singleton compatibility.",
+    "preparer": "site-publication-03e9423cf4b17860f6295ca17374eb6ba1d16e68",
+    "reviewer": "site-review-F2btGN1M_XgUFSqWGOeR6kDn0eMLYY-7zcHvF6EhhEw",
+    "source_sha256": "482d9796d3ed4b67ba1570213046a87971af19ffbeb3ecf491445bf97e6ec0a5",
+    "target_digest": "97362a74e1866e946c82840f2c8ddcd1da643c2fda36ae6de96f7f200c6ce9b1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aida Abiad",
+      "Sina Ghasemi Nezhad"
+    ],
+    "locator": "§3, Question 1, printed p. 8 (arXiv v1)",
+    "path": "README.md",
+    "prior_credit": "Abiad and Ghasemi Nezhad pose the arbitrary-fort question and give exponential lower bounds on the compatible-collection count in the three classes of Corollary 3.11. Hicks et al. posed the earlier question about inclusion-minimal forts. The pinned TrureTuring dossier and its associated Lean theorem give the full graph-family classification.",
+    "revision": "03e9423cf4b17860f6295ca17374eb6ba1d16e68",
+    "sha256": "482d9796d3ed4b67ba1570213046a87971af19ffbeb3ecf491445bf97e6ec0a5"
+  },
+  "source_digest": "482d9796d3ed4b67ba1570213046a87971af19ffbeb3ecf491445bf97e6ec0a5",
+  "sources": {
+    "README.md": {
+      "sha256": "482d9796d3ed4b67ba1570213046a87971af19ffbeb3ecf491445bf97e6ec0a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Data.Fintype.Powerset\n\nuniverse u v\n\n/-- A nonempty vertex set that no outside vertex meets in exactly one neighbor. -/\nnoncomputable def FortCollections.IsFort {V : Type v} [Fintype V]\n    (G : SimpleGraph V) (F : Finset V) : Prop := by\n  classical\n  exact F.Nonempty ∧ ∀ x ∉ F, ((Finset.univ.filter (G.Adj x)) ∩ F).card ≠ 1\n\n/-- The set of all forts of the graph. -/\nnoncomputable def FortCollections.forts {V : Type v} [Fintype V]\n    (G : SimpleGraph V) : Finset (Finset V) := by\n  classical\n  exact Finset.univ.filter (FortCollections.IsFort G)\n\n/-- Compatibility of a nonempty collection under elimination of a common vertex. -/\nnoncomputable def FortCollections.IsCompatible {V : Type v} (C : Finset (Finset V)) : Prop := by\n  classical\n  exact C.Nonempty ∧\n    ∀ A ∈ C, ∀ B ∈ C, A ≠ B → ∀ x ∈ A ∩ B, ∃ F ∈ C, F ⊆ (A ∪ B).erase x\n\n/-- The number of nonempty compatible collections of forts. -/\nnoncomputable def FortCollections.compatibleCount {V : Type v} [Fintype V]\n    (G : SimpleGraph V) : ℕ := by\n  classical\n  exact ((FortCollections.forts G).powerset.filter FortCollections.IsCompatible).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ (ι : Type u) (V : ι → Type v) [∀ i, Fintype (V i)] (G : ∀ i, SimpleGraph (V i)),\n    (∃ C d : ℕ, ∀ i, FortCollections.compatibleCount (G i) ≤ C * (Fintype.card (V i) + 1) ^ d) ↔\n      ∃ N : ℕ, ∀ i, Fintype.card (V i) ≤ N\n",
+    "state": "preparing",
+    "target_digest": "97362a74e1866e946c82840f2c8ddcd1da643c2fda36ae6de96f7f200c6ce9b1"
+  },
+  "target_id": "proposition"
+}
