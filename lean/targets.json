@@ -24,6 +24,30 @@
           "value": "判定堡的兼容条件是否能让图阶无界的图族只有多项式数量的兼容堡集合。这类集合出现在用零迫研究最大零度的问题中。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph has zero compatible collections. The empty family allows both existential bounds, and the component decomposition gives the unrestricted finite graph scope.",
+        "correspondence": {
+          "conclusion": "The registered proposition gives bounded order as the precise criterion for a uniform polynomial upper bound on the compatible-collection count.",
+          "correspondence": "Finite sets represent the vertex subsets and their collections without repetition. The graph application of the powerset filter enforces the paper's Fort(G) domain, and the elimination filter gives its compatibility condition. A real polynomial is dominated on natural orders by C(n+1)^d, which is itself a real polynomial.",
+          "definitions": "The introduction defines a fort by the nonempty subset and outside-neighbor condition. Page 2 defines the nonempty compatible subcollections of the arbitrary forts by elimination of a shared vertex and denotes their count by cs(G).",
+          "hypotheses": "The frozen clause quantifies over families of finite simple graphs and imposes a common bound across all indices. The question admits arbitrary finite orders and degree patterns.",
+          "reviewer": "site-review-F2btGN1M_XgUFSqWGOeR6kDn0eMLYY-7zcHvF6EhhEw",
+          "scope": "This is the arbitrary-fort Question 1 including the high-maximum-degree and sublinear-minimum-degree regime mentioned after the question. Hicks et al. ask a separate question for inclusion-minimal forts.",
+          "source_statement": "Fort Abundance in Zero Forcing, arXiv:2609.11754v1, §3 Question 1, printed p. 8, asks which graphs have polynomially many compatible sets of forts. The next paragraph expressly discusses graph families."
+        },
+        "dependencies": "The fixed paper supplies the definitions and the question. Frozen Lean uses SimpleGraph.Basic and Fintype.Powerset. TrureTuring's fixed compatible-collection theorem supplies both directions of the complete answer.",
+        "domains": "Arbitrary index type and a finite vertex type at each index. SimpleGraph supplies symmetric loopless adjacency. The constants, orders and counts are natural numbers.",
+        "evidence": {
+          "audit_sha256": "34ecd62c96813c027709077f7c2e07c73766e5cfdb8881b89342bcc23a48d778",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ba1f52e80383bf03f8cf833a6768f3add6897bbf15aec7333a40991e106eadc"
+        },
+        "nonvacuity": "The family can have arbitrarily large finite orders, for example the edgeless graph on Fin n for each natural n. Its count already dominates the number of nonempty subsets by singleton compatibility.",
+        "preparer": "site-publication-03e9423cf4b17860f6295ca17374eb6ba1d16e68",
+        "reviewer": "site-review-F2btGN1M_XgUFSqWGOeR6kDn0eMLYY-7zcHvF6EhhEw",
+        "source_sha256": "482d9796d3ed4b67ba1570213046a87971af19ffbeb3ecf491445bf97e6ec0a5",
+        "target_digest": "97362a74e1866e946c82840f2c8ddcd1da643c2fda36ae6de96f7f200c6ce9b1"
+      },
       "source": {
         "authors": [
           "Aida Abiad",
@@ -35,7 +59,7 @@
         "revision": "03e9423cf4b17860f6295ca17374eb6ba1d16e68",
         "sha256": "482d9796d3ed4b67ba1570213046a87971af19ffbeb3ecf491445bf97e6ec0a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "97362a74e1866e946c82840f2c8ddcd1da643c2fda36ae6de96f7f200c6ce9b1"
     }
   }
